@@ -15,30 +15,38 @@
 }
 
 body{
-    background:black;
-    overflow:hidden;
     width:100vw;
     height:100vh;
-    font-family:Arial;
+    overflow:hidden;
+    background:black;
+    font-family:Arial, sans-serif;
 }
 
 /* VIDEO */
 
 #bg-video{
+
     position:fixed;
+
     top:0;
     left:0;
-    width:100vw;
-    height:100vh;
-    object-fit:cover;
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    background:black;
 
     display:none;
 }
 
-/* CLICK EKRANI */
+/* GİRİŞ EKRANI */
 
 #overlay{
+
     position:fixed;
+
     top:0;
     left:0;
 
@@ -48,19 +56,39 @@ body{
     background:black;
 
     display:flex;
+
     justify-content:center;
     align-items:center;
 
     z-index:10;
 }
 
+/* CLICK BUTONU */
+
 #enter-btn{
+
     color:white;
+
     font-size:35px;
-    background:none;
-    border:none;
+
+    background:rgba(0,0,0,0.6);
+
+    border:2px solid white;
+
+    padding:20px 50px;
+
     cursor:pointer;
+
     letter-spacing:5px;
+
+    transition:0.3s;
+}
+
+#enter-btn:hover{
+
+    background:white;
+
+    color:black;
 }
 
 </style>
@@ -69,17 +97,23 @@ body{
 <body>
 
 <div id="overlay">
+
     <button id="enter-btn">CLICK</button>
+
 </div>
 
 <video id="bg-video" loop playsinline>
+
     <source src="video.mp4" type="video/mp4">
+
 </video>
 
 <script>
 
 const btn = document.getElementById("enter-btn");
+
 const overlay = document.getElementById("overlay");
+
 const video = document.getElementById("bg-video");
 
 btn.addEventListener("click", () => {
