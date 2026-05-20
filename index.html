@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ROUVLEST</title>
 
 <style>
@@ -14,32 +15,52 @@
 }
 
 body{
-    overflow:hidden;
     background:black;
+    overflow:hidden;
+    width:100vw;
+    height:100vh;
     font-family:Arial;
 }
 
-video{
+/* VIDEO */
+
+#bg-video{
     position:fixed;
     top:0;
     left:0;
+    width:100vw;
+    height:100vh;
+    object-fit:cover;
+
+    display:none;
+}
+
+/* CLICK EKRANI */
+
+#overlay{
+    position:fixed;
+    top:0;
+    left:0;
+
     width:100%;
     height:100%;
-    object-fit:cover;
+
+    background:black;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:10;
 }
 
 #enter-btn{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    padding:20px 40px;
-    font-size:30px;
-    background:black;
     color:white;
-    border:2px solid white;
+    font-size:35px;
+    background:none;
+    border:none;
     cursor:pointer;
-    z-index:10;
+    letter-spacing:5px;
 }
 
 </style>
@@ -47,24 +68,29 @@ video{
 
 <body>
 
-<button id="enter-btn">CLICK</button>
+<div id="overlay">
+    <button id="enter-btn">CLICK</button>
+</div>
 
-<video id="bg-video" loop>
+<video id="bg-video" loop playsinline>
     <source src="video.mp4" type="video/mp4">
 </video>
 
 <script>
 
 const btn = document.getElementById("enter-btn");
+const overlay = document.getElementById("overlay");
 const video = document.getElementById("bg-video");
 
 btn.addEventListener("click", () => {
 
+    overlay.style.display = "none";
+
+    video.style.display = "block";
+
     video.muted = false;
 
     video.play();
-
-    btn.style.display = "none";
 
 });
 
